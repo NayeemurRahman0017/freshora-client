@@ -70,4 +70,5 @@ export function useAuth() {
   return c;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const dashboardPath = (role: Role) => `/dashboard/${role}`;
