@@ -1,0 +1,86 @@
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { AuthShell } from '../components/AuthShell';
+import { Spinner } from '../components/ui';
+import { api, errMsg } from '../lib/api';
+import { passwordErrors } from './Register';
+
+export function ForgotPassword() {
+  const [email, setEmail] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState<{ message: string; devResetLink?: string } | null>(null);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const { data } = await api.post('/auth/forgot-password', { email });
+      setSent(data);
+    } catch (err) {
+      toast.error(errMsg(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <AuthShell title="Forgot password?" subtitle="Enter your email and we'll send you a reset link.">
+      {sent ? (
+        <div className="rounded-2xl bg-brand-50 p-5 text-sm text-brand-900">
+          <p className="font-semibold">{sent.message}</p>
+          {sent.devResetLink && (
+            <p className="mt-3 break-all text-xs text-stone-600">
+              Dev mode (no SMTP configured): <Link className="font-bold text-brand-700 underline" to={new URL(sent.devResetLink).pathname}>open reset link</Link>
+            </p>
+          )}
+        </div>
+      ) : (
+        <form onSubmit={submit} className="space-y-5">
+          <div>
+            <label className="label" htmlFor="femail">Email</label>
+            <input id="femail" type="email" required className="input" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </div>
+          <button className="btn-primary w-full py-3" disabled={busy}>{busy && <Spinner />} Send reset link</button>
+        </form>
+      )}
+      <p className="mt-8 text-center text-sm"><Link to="/login" className="font-bold text-brand-700 hover:underline">← Back to login</Link></p>
+    </AuthShell>
+  );
+}
+
+export function ResetPassword() {
+  const { token } = useParams();
+  const navigate = useNavigate();
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const errs = passwordErrors(password);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (errs.length) return;
+    setBusy(true);
+    try {
+      await api.post(`/auth/reset-password/${token}`, { password });
+      toast.success('Password updated. Please log in.');
+      navigate('/login');
+    } catch (err) {
+      toast.error(errMsg(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <AuthShell title="Set a new password" subtitle="Choose a strong password for your account.">
+      <form onSubmit={submit} className="space-y-5">
+        <div>
+          <label className="label" htmlFor="np">New password</label>
+          <input id="np" type="password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
+          {password && errs.length > 0 && <ul className="mt-2 space-y-1 text-xs text-red-600">{errs.map((m) => <li key={m}>• {m}</li>)}</ul>}
+        </div>
+        <button className="btn-primary w-full py-3" disabled={busy || errs.length > 0}>{busy && <Spinner />} Update password</button>
+      </form>
+    </AuthShell>
+  );
+}
