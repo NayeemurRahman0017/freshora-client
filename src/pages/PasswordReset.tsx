@@ -4,7 +4,15 @@ import toast from 'react-hot-toast';
 import { AuthShell } from '../components/AuthShell';
 import { Spinner } from '../components/ui';
 import { api, errMsg } from '../lib/api';
-import { passwordErrors } from './Register';
+
+function passwordErrors(password: string): string[] {
+  const errors: string[] = [];
+  if (password.length < 8) errors.push('Use at least 8 characters');
+  if (!/[A-Z]/.test(password)) errors.push('Include an uppercase letter');
+  if (!/[a-z]/.test(password)) errors.push('Include a lowercase letter');
+  if (!/[0-9]/.test(password)) errors.push('Include a number');
+  return errors;
+}
 
 export function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -77,7 +85,7 @@ export function ResetPassword() {
         <div>
           <label className="label" htmlFor="np">New password</label>
           <input id="np" type="password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
-          {password && errs.length > 0 && <ul className="mt-2 space-y-1 text-xs text-red-600">{errs.map((m) => <li key={m}>• {m}</li>)}</ul>}
+          {password && errs.length > 0 && <ul className="mt-2 space-y-1 text-xs text-red-600">{errs.map((m: string) => <li key={m}>• {m}</li>)}</ul>}
         </div>
         <button className="btn-primary w-full py-3" disabled={busy || errs.length > 0}>{busy && <Spinner />} Update password</button>
       </form>

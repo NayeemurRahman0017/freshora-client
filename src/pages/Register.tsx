@@ -8,7 +8,7 @@ import { dashboardPath } from '../context/AuthContext';
 import { api, errMsg } from '../lib/api';
 import type { Role } from '../types';
 
-export function passwordErrors(pw: string): string[] {
+function passwordErrors(pw: string): string[] {
   const errs: string[] = [];
   if (!/[A-Z]/.test(pw)) errs.push('Must contain at least one uppercase letter');
   if (!/[a-z]/.test(pw)) errs.push('Must contain at least one lowercase letter');
