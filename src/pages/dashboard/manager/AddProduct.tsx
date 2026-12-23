@@ -111,7 +111,7 @@ function ProductForm({
       <div className="card space-y-4 p-6 lg:col-span-2">
         <h2 className="font-sans text-lg font-bold text-brand-900">{editing ? 'Edit product' : 'Add a new product'}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className="label" htmlFor="sn">Store Name</label><input id="sn" required className="input" value={form.storeName} onChange={set('storeName')} /></div>
+          <div><label className="label" htmlFor="sn">Store Name</label><input id="sn" required readOnly className="input bg-stone-100" value={form.storeName} /></div>
           <div><label className="label" htmlFor="pname">Product Name</label><input id="pname" required className="input" placeholder="e.g. Fresh Tomatoes" value={form.name} onChange={set('name')} /></div>
           <div>
             <label className="label" htmlFor="cat">Category</label>
