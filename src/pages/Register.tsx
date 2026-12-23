@@ -4,8 +4,8 @@ import toast from 'react-hot-toast';
 import { FiEye, FiEyeOff, FiShoppingBag, FiUser } from 'react-icons/fi';
 import { AuthShell, Divider, GoogleButton } from '../components/AuthShell';
 import { Spinner } from '../components/ui';
-import { dashboardPath } from '../context/AuthContext';
-import { api, errMsg } from '../lib/api';
+import { dashboardPath, useAuth } from '../context/AuthContext';
+import { errMsg } from '../lib/api';
 import type { Role } from '../types';
 
 function passwordErrors(pw: string): string[] {
@@ -18,6 +18,7 @@ function passwordErrors(pw: string): string[] {
 
 export default function Register() {
   const navigate = useNavigate();
+  const { register, logout } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', photoURL: '', password: '' });
   const [role, setRole] = useState<Extract<Role, 'customer' | 'manager'>>('customer');
   const [show, setShow] = useState(false);
@@ -32,9 +33,10 @@ export default function Register() {
     if (pwErrs.length) return; // prevent registration if password invalid
     setBusy(true);
     try {
-      await api.post('/auth/register', { ...form, role });
+      await register({ ...form, role });
+      logout();
       toast.success('Registration successful! Please log in.');
-      navigate('/login');
+      navigate('/login', { replace: true });
     } catch (err) {
       toast.error(errMsg(err, 'Registration failed'));
     } finally {
@@ -48,7 +50,7 @@ export default function Register() {
   ];
 
   return (
-    <AuthShell title="Create your account" subtitle="Join GreenBasket to shop smarter or sell your groceries.">
+    <AuthShell title="Create your account" subtitle="Join Freshora to shop smarter or sell your groceries.">
       <form onSubmit={submit} className="space-y-4" noValidate>
         <div>
           <label className="label" htmlFor="name">Name</label>

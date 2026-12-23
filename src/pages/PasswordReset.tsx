@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AuthShell } from '../components/AuthShell';
 import { Spinner } from '../components/ui';
-import { api, errMsg } from '../lib/api';
+import { authClient } from '../lib/auth-client';
+import { errMsg } from '../lib/api';
 
 function passwordErrors(password: string): string[] {
   const errors: string[] = [];
@@ -17,14 +18,15 @@ function passwordErrors(password: string): string[] {
 export function ForgotPassword() {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState<{ message: string; devResetLink?: string } | null>(null);
+  const [sent, setSent] = useState<string | null>(null);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
     try {
-      const { data } = await api.post('/auth/forgot-password', { email });
-      setSent(data);
+      const { data, error } = await authClient.requestPasswordReset({ email });
+      if (error) throw new Error(error.message || 'Could not send the reset link.');
+      setSent(data?.message || 'If an account exists for that email, we sent a password reset link.');
     } catch (err) {
       toast.error(errMsg(err));
     } finally {
@@ -36,12 +38,7 @@ export function ForgotPassword() {
     <AuthShell title="Forgot password?" subtitle="Enter your email and we'll send you a reset link.">
       {sent ? (
         <div className="rounded-2xl bg-brand-50 p-5 text-sm text-brand-900">
-          <p className="font-semibold">{sent.message}</p>
-          {sent.devResetLink && (
-            <p className="mt-3 break-all text-xs text-stone-600">
-              Dev mode (no SMTP configured): <Link className="font-bold text-brand-700 underline" to={new URL(sent.devResetLink).pathname}>open reset link</Link>
-            </p>
-          )}
+          <p className="font-semibold">{sent}</p>
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-5">
@@ -67,9 +64,14 @@ export function ResetPassword() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (errs.length) return;
+    if (!token) {
+      toast.error('This reset link is invalid. Please request a new one.');
+      return;
+    }
     setBusy(true);
     try {
-      await api.post(`/auth/reset-password/${token}`, { password });
+      const { error } = await authClient.resetPassword({ token, newPassword: password });
+      if (error) throw new Error(error.message || 'Could not update the password.');
       toast.success('Password updated. Please log in.');
       navigate('/login');
     } catch (err) {
