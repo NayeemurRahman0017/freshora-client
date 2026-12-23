@@ -18,7 +18,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           <h2 className="mt-6 max-w-md text-4xl font-bold leading-tight">Fresh groceries, one basket away.</h2>
           <p className="mt-4 max-w-md text-brand-100">Shop from trusted local stores, pay your way and track every order to your door.</p>
         </div>
-        <p className="text-sm text-brand-200">© {new Date().getFullYear()} GreenBasket</p>
+        <p className="text-sm text-brand-200">© {new Date().getFullYear()} Freshora. All rights reserved.</p>
       </div>
 
       <div className="flex items-center justify-center px-4 py-10 sm:px-8">

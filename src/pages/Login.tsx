@@ -54,7 +54,7 @@ export default function Login() {
       <Divider />
       <GoogleButton onDone={done} />
       <p className="mt-8 text-center text-sm text-stone-600">
-        New to GreenBasket? <Link to="/register" className="font-bold text-brand-700 hover:underline">Create an account</Link>
+        New to Freshora? <Link to="/register" className="font-bold text-brand-700 hover:underline">Create an account</Link>
       </p>
     </AuthShell>
   );

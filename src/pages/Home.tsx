@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiChevronLeft, FiChevronRight, FiShield, FiTag, FiTruck, FiStar, FiSearch, FiShoppingCart, FiCreditCard, FiPackage } from 'react-icons/fi';
-import { FaLeaf, FaQuoteLeft } from 'react-icons/fa6';
+import { FiChevronLeft, FiChevronRight, FiShield, FiTag, FiTruck, FiSearch, FiShoppingCart, FiCreditCard, FiPackage } from 'react-icons/fi';
+import { FaLeaf } from 'react-icons/fa6';
 import { useFetch } from '../hooks/useFetch';
 import type { Category, Product } from '../types';
 import ProductCard from '../components/ProductCard';
@@ -29,7 +29,7 @@ function Hero() {
       <div className="container-x relative grid min-h-120 items-center gap-8 py-14 md:grid-cols-2 lg:min-h-136">
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 40 }} transition={{ duration: 0.5 }}>
-            <span className="badge mb-4 bg-white/15 text-white backdrop-blur"><FaLeaf className="mr-1.5" /> GreenBasket Marketplace</span>
+            <span className="badge mb-4 bg-white/15 text-white backdrop-blur"><FaLeaf className="mr-1.5" /> Freshora Marketplace</span>
             <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">{s.title}</h1>
             <p className="mt-5 max-w-lg text-lg text-white/85">{s.text}</p>
             <Link to="/shop" className="btn-accent mt-8 px-7 py-3 text-base">Shop Now</Link>
@@ -141,7 +141,7 @@ function HowItWorks() {
   ];
   return (
     <section className="container-x pt-20">
-      <SectionHeading eyebrow="Simple process" title="How GreenBasket Works" subtitle="From browsing to doorstep delivery in four easy steps." />
+      <SectionHeading eyebrow="Simple process" title="How Freshora Works" subtitle="From browsing to doorstep delivery in four easy steps." />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((s, n) => (
           <Reveal key={s.t} delay={n * 0.08} className="h-full">
@@ -170,7 +170,7 @@ function WhyChoose() {
       <div className="container-x">
         <Reveal className="mb-10 text-center">
           <p className="mb-2 text-sm font-bold uppercase tracking-widest text-sun-400">Our promise</p>
-          <h2 className="section-title text-white!">Why Choose GreenBasket?</h2>
+          <h2 className="section-title text-white!">Why Choose Freshora?</h2>
         </Reveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((x, n) => (
@@ -188,37 +188,6 @@ function WhyChoose() {
   );
 }
 
-function Testimonials() {
-  const t = [
-    { n: 'Farzana Akter', r: 'Working mom, Dhaka', q: 'I order my weekly vegetables in two minutes. Everything arrives fresh and exactly as listed.' },
-    { n: 'Tanvir Hasan', r: 'Student, Chattogram', q: 'The discounts are real and the delivery is quick. The AI assistant even planned my budget meals.' },
-    { n: 'Shaila Rahman', r: 'Home cook, Sylhet', q: 'Comparing stores saves me money every month. Tracking my order status is a lovely touch.' },
-  ];
-  return (
-    <section className="container-x pt-20">
-      <SectionHeading eyebrow="Loved by families" title="What Our Customers Say" />
-      <div className="grid gap-6 md:grid-cols-3">
-        {t.map((x, n) => (
-          <Reveal key={x.n} delay={n * 0.08} className="h-full">
-            <div className="card flex h-full flex-col p-6">
-              <FaQuoteLeft className="text-2xl text-sun-500" />
-              <p className="mt-4 flex-1 text-stone-700">{x.q}</p>
-              <div className="mt-5 flex items-center gap-3 border-t border-stone-100 pt-4">
-                <span className="grid size-10 place-items-center rounded-full bg-brand-700 font-bold text-white">{x.n[0]}</span>
-                <div>
-                  <p className="text-sm font-bold text-brand-900">{x.n}</p>
-                  <p className="text-xs text-stone-500">{x.r}</p>
-                </div>
-                <div className="ml-auto flex text-sun-500">{Array.from({ length: 5 }).map((_, i) => <FiStar key={i} className="fill-current" />)}</div>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function CallToAction() {
   return (
     <section className="container-x pt-20">
@@ -226,7 +195,7 @@ function CallToAction() {
         <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-brand-700 to-brand-600 px-6 py-14 text-center text-white sm:px-12">
           <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full bg-sun-400/25 blur-2xl" />
           <h2 className="section-title text-white!">Own a grocery store?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-brand-100">Join GreenBasket as a Store Manager, list your products and reach thousands of nearby customers.</p>
+          <p className="mx-auto mt-3 max-w-xl text-brand-100">Join Freshora as a Store Manager, list your products and reach thousands of nearby customers.</p>
           <Link to="/register" className="btn-accent mt-7 px-7 py-3">Become a Store Manager</Link>
         </div>
       </Reveal>
@@ -243,7 +212,6 @@ export default function Home() {
       <Offers />
       <HowItWorks />
       <WhyChoose />
-      <Testimonials />
       <CallToAction />
     </>
   );

@@ -90,7 +90,7 @@ export default function Shop() {
     <div className="container-x py-10">
       <div className="mb-8">
         <h1 className="text-4xl font-bold text-brand-900">Shop Groceries</h1>
-        <p className="mt-2 text-stone-600">Search, filter and sort products from every GreenBasket store.</p>
+        <p className="mt-2 text-stone-600">Search, filter and sort products from every Freshora store.</p>
       </div>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">

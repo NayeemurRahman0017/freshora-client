@@ -54,7 +54,7 @@ export function PageLoader() {
         >
           <FaLeaf className="size-8" />
         </motion.span>
-        <p className="font-display text-xl font-bold text-brand-900">GreenBasket</p>
+        <p className="font-display text-xl font-bold text-brand-900">Freshora</p>
         <div className="h-1.5 w-40 overflow-hidden rounded-full bg-brand-100">
           <motion.div
             className="h-full w-1/2 rounded-full bg-brand-600"
