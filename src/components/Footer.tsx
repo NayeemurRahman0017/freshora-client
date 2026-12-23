@@ -52,12 +52,12 @@ export default function Footer() {
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2"><FiMapPin className="mt-0.5 shrink-0" /> Dhanmondi, Dhaka 1209, Bangladesh</li>
             <li className="flex items-center gap-2"><FiPhone className="shrink-0" /> +880 1700-000000</li>
-            <li className="flex items-center gap-2"><FiMail className="shrink-0" /> support@greenbasket.com</li>
+            <li className="flex items-center gap-2"><FiMail className="shrink-0" /> support@freshora.com</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-brand-200">
-        © {new Date().getFullYear()} GreenBasket. All rights reserved.
+        © {new Date().getFullYear()} Freshora. All rights reserved.
       </div>
     </footer>
   );
