@@ -1,75 +1,54 @@
-# React + TypeScript + Vite
+# Freshora
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Freshora is a responsive grocery marketplace where customers browse local stores, compare products, manage carts, place orders, and track deliveries. Store managers manage assigned-store products and orders, while administrators monitor platform activity and transactions.
 
-Currently, two official plugins are available:
+## Live URL
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Add the deployed frontend URL here after deployment.
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Role-based authentication and dashboards for customers, store managers, and administrators
+- Dynamic product catalogue, categories, search, sorting, filtering, and pagination
+- Product details, stock validation, cart management, checkout, and payment callbacks
+- Customer order tracking and cancellation
+- Store-manager product, inventory, and order management
+- Admin manager activation, transaction monitoring, analytics, and charts
+- Gemini-powered grocery shopping assistant
+- Responsive navigation, loading states, skeletons, empty states, and error pages
 
-## Expanding the ESLint configuration
+## Technology and npm Packages
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19 and React Router 7
+- TypeScript and Vite 8
+- Tailwind CSS 4
+- Better Auth
+- Axios
+- Framer Motion
+- Recharts
+- React Hot Toast
+- React Icons
+- Google OAuth
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Local Setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Configure:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `VITE_API_URL` — backend API URL ending in `/api`
+- `VITE_GOOGLE_CLIENT_ID` — Google OAuth web client ID
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Never place backend secrets, MongoDB credentials, or Gemini API keys in `VITE_*` variables.
 
+## Validation
+
+```bash
+npm run lint
+npm run build
+npm run preview
 ```
