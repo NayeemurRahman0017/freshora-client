@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
-import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiMail, FiMapPin } from 'react-icons/fi';
 import Logo from './Logo';
 
 const socials = [
@@ -51,7 +51,6 @@ export default function Footer() {
           <h4 className="mb-4 font-sans text-sm font-bold uppercase tracking-widest text-sun-400">Contact</h4>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2"><FiMapPin className="mt-0.5 shrink-0" /> Dhanmondi, Dhaka 1209, Bangladesh</li>
-            <li className="flex items-center gap-2"><FiPhone className="shrink-0" /> +880 1700-000000</li>
             <li className="flex items-center gap-2"><FiMail className="shrink-0" /> support@freshora.com</li>
           </ul>
         </div>
