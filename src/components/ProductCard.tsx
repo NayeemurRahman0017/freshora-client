@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiEye, FiShoppingCart } from 'react-icons/fi';
+import { FiEye, FiShoppingCart, FiStar } from 'react-icons/fi';
 import type { Product } from '../types';
 import { availability, money, PLACEHOLDER_IMG } from '../lib/utils';
 import { useAddToCart } from '../hooks/useAddToCart';
@@ -34,6 +34,18 @@ export default function ProductCard({ product: p }: { product: Product }) {
         <p className="text-xs font-bold uppercase tracking-wide text-brand-600">{p.category}</p>
         <h3 className="mt-1 line-clamp-1 font-sans text-base font-bold text-brand-900">{p.name}</h3>
         <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">Sold by {p.storeName}</p>
+
+        {Boolean(p.rating) && (
+          <div className="mt-1 flex items-center gap-1.5 text-xs">
+            <span className="flex text-sun-500" aria-hidden>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <FiStar key={i} className={i < Math.round(p.rating!) ? 'fill-current' : 'opacity-30'} />
+              ))}
+            </span>
+            <span className="font-bold text-brand-900">{p.rating!.toFixed(1)}</span>
+            <span className="text-stone-400">({p.ratingCount} review{p.ratingCount === 1 ? '' : 's'})</span>
+          </div>
+        )}
 
         <div className="mt-3 flex items-baseline gap-2">
           <span className="text-xl font-bold text-brand-800">{money(p.finalPrice)}</span>

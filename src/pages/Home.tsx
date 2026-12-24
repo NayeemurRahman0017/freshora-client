@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiChevronLeft, FiChevronRight, FiShield, FiTag, FiTruck, FiSearch, FiShoppingCart, FiCreditCard, FiPackage } from 'react-icons/fi';
-import { FaLeaf } from 'react-icons/fa6';
+import { FiChevronLeft, FiChevronRight, FiShield, FiTag, FiTruck, FiStar, FiSearch, FiShoppingCart, FiCreditCard, FiPackage } from 'react-icons/fi';
+import { FaLeaf, FaQuoteLeft } from 'react-icons/fa6';
 import { useFetch } from '../hooks/useFetch';
-import type { Category, Product } from '../types';
+import type { Category, Product, Review } from '../types';
 import ProductCard from '../components/ProductCard';
 import { EmptyState, ErrorState, ProductCardSkeleton, Reveal, SectionHeading, Skeleton } from '../components/ui';
-import { categoryEmoji, money, PLACEHOLDER_IMG } from '../lib/utils';
+import { categoryEmoji, fmtDate, money, PLACEHOLDER_IMG } from '../lib/utils';
 
 const slides = [
   { emoji: '🥬 🍅 🥕', title: 'Farm-fresh vegetables, straight to your kitchen', text: 'Hand-picked produce from trusted local stores, delivered the same day.', bg: 'from-brand-800 via-brand-700 to-brand-600' },
@@ -188,6 +188,59 @@ function WhyChoose() {
   );
 }
 
+function Testimonials() {
+  const { data, loading } = useFetch<Review[]>('/reviews/featured');
+  const reviews = data ?? [];
+  return (
+    <section className="container-x pt-20">
+      <SectionHeading
+        eyebrow="Loved by families"
+        title="What Our Customers Say"
+        subtitle="Real reviews from shoppers who received their orders through Freshora."
+      />
+      {loading ? (
+        <div className="grid gap-6 md:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-56" />)}
+        </div>
+      ) : reviews.length === 0 ? (
+        <EmptyState
+          icon="⭐"
+          title="No reviews yet"
+          message="Reviews are written by customers after their order arrives — yours could be the first."
+          action={{ to: '/shop', label: 'Start shopping' }}
+        />
+      ) : (
+        <div className="grid gap-6 md:grid-cols-3">
+          {reviews.map((r, n) => (
+            <Reveal key={r._id} delay={(n % 3) * 0.08} className="h-full">
+              <div className="card flex h-full flex-col p-6">
+                <FaQuoteLeft className="text-2xl text-sun-500" />
+                <p className="mt-4 flex-1 text-stone-700">{r.comment}</p>
+                <div className="mt-5 flex items-center gap-3 border-t border-stone-100 pt-4">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-700 font-bold text-white">
+                    {(r.customerName || '?').charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-brand-900">{r.customerName}</p>
+                    <p className="truncate text-xs text-stone-500">
+                      {r.productName ? `on ${r.productName}` : fmtDate(r.createdAt)}
+                    </p>
+                  </div>
+                  <span className="ml-auto flex shrink-0 text-sun-500" title={`${r.rating} out of 5`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <FiStar key={i} className={i < r.rating ? 'fill-current' : 'opacity-30'} />
+                    ))}
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function CallToAction() {
   return (
     <section className="container-x pt-20">
@@ -213,6 +266,7 @@ export default function Home() {
       <HowItWorks />
       <WhyChoose />
       <CallToAction />
+      <Testimonials />
     </>
   );
 }

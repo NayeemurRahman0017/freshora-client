@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { useFetch } from '../../../hooks/useFetch';
@@ -50,13 +51,15 @@ export default function CustomerOrders() {
                 <td className="td text-right">
                   {['Pending', 'Confirmed'].includes(o.orderStatus) ? (
                     <button disabled={busyId === o._id} onClick={() => cancel(o)} className="btn-danger btn-sm">Cancel</button>
+                  ) : o.orderStatus === 'Delivered' ? (
+                    <button onClick={() => setOpen(open === o._id ? null : o._id)} className="btn-outline btn-sm">Write a review</button>
                   ) : <span className="text-xs text-stone-400">—</span>}
                 </td>
               </tr>
               {open === o._id && (
                 <tr className="bg-stone-50"><td colSpan={8} className="px-6 py-4">
                   <div className="grid gap-6 md:grid-cols-2">
-                    <ul className="space-y-1 text-sm">{o.items.map((i) => <li key={i.product} className="flex justify-between gap-4"><span>{i.name} × {i.quantity} {i.unit}</span><span className="font-semibold">{money(i.price * i.quantity)}</span></li>)}
+                    <ul className="space-y-1 text-sm">{o.items.map((i) => <li key={i.product} className="flex justify-between gap-4"><span>{i.name} × {i.quantity} {i.unit}{o.orderStatus === 'Delivered' && <Link to={`/product/${i.product}`} className="ml-2 text-xs font-bold text-brand-600 hover:underline">Write a review</Link>}</span><span className="font-semibold">{money(i.price * i.quantity)}</span></li>)}
                       <li className="border-t border-stone-200 pt-2 text-xs text-stone-500">Subtotal {money(o.subtotal)} · Discount −{money(o.discount)} · Delivery {money(o.deliveryCharge)}</li></ul>
                     <div className="text-sm"><p className="font-bold">{o.delivery.name} · {o.delivery.phone}</p><p className="text-stone-600">{o.delivery.address}</p>
                       <p className="mt-2 text-xs text-stone-500">{o.paymentMethod === 'COD' ? 'Cash on Delivery' : 'SSLCommerz'} · <span className="font-mono">{o.transactionId}</span></p></div>

@@ -132,7 +132,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         additionalData: { role, authProvider: 'google' },
       });
       if (error) throw new Error(errMsgOf(error, 'Google sign-in failed.'));
-      return syncSession();
+      let u = await syncSession();
+      // Better Auth builds the account from Google's profile only, so a manager
+      // picked on the Register page is created as a customer — claim it here.
+      if (role === 'manager' && u.role === 'customer') {
+        await api.post('/auth/role', { role: 'manager' });
+        const { data } = await api.get<{ user: User }>('/auth/me');
+        setUser(data.user);
+        u = data.user;
+      }
+      return u;
     },
     [syncSession]
   );

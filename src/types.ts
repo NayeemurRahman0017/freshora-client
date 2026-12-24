@@ -40,6 +40,18 @@ export interface Product {
   finalPrice: number;
   discountPercent: number;
   stock: number;
+  /** Averaged from the reviews collection; 0 until the first review lands. */
+  rating?: number;
+  ratingCount?: number;
+  createdAt: string;
+}
+
+export interface Review {
+  _id: string;
+  rating: number;
+  comment: string;
+  productName?: string;
+  customerName: string;
   createdAt: string;
 }
 

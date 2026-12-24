@@ -6,6 +6,7 @@ import { useFetch } from '../hooks/useFetch';
 import { useAddToCart } from '../hooks/useAddToCart';
 import type { Product, Store } from '../types';
 import { ErrorState, Skeleton } from '../components/ui';
+import Reviews from '../components/Reviews';
 import { availability, money, PLACEHOLDER_IMG } from '../lib/utils';
 
 export default function ProductDetails() {
@@ -81,6 +82,8 @@ export default function ProductDetails() {
           </div>
         </motion.div>
       </div>
+
+      <Reviews productId={p._id} />
     </div>
   );
 }
