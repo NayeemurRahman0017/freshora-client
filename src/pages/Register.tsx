@@ -61,8 +61,9 @@ export default function Register() {
           <input id="remail" type="email" required className="input" placeholder="you@example.com" value={form.email} onChange={set('email')} />
         </div>
         <div>
-          <label className="label" htmlFor="photo">Photo URL</label>
-          <input id="photo" type="url" className="input" placeholder="https://…/your-photo.jpg" value={form.photoURL} onChange={set('photoURL')} />
+          <label className="label" htmlFor="photo">Photo URL <span className="font-normal text-stone-400">optional</span></label>
+          <input id="photo" type="url" className="input" placeholder="https://…/your-photo.jpg" value={form.photoURL} onChange={set('photoURL')} aria-describedby="photo-hint" />
+          <p id="photo-hint" className="mt-1 text-xs text-stone-400">Leave this blank to use a default avatar.</p>
         </div>
         <div>
           <label className="label" htmlFor="rpassword">Password</label>
