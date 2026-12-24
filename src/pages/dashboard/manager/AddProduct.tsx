@@ -5,7 +5,7 @@ import { FiUpload } from 'react-icons/fi';
 import { useFetch } from '../../../hooks/useFetch';
 import { api, errMsg } from '../../../lib/api';
 import { Skeleton, Spinner } from '../../../components/ui';
-import { PLACEHOLDER_IMG, UNITS } from '../../../lib/utils';
+import { PLACEHOLDER_IMG, UNITS, downscaleImage } from '../../../lib/utils';
 import type { Category, Product, Store } from '../../../types';
 
 const empty = { storeName: '', name: '', category: '', description: '', price: '', discountPrice: '', unit: 'kg', stock: '', image: '' };
@@ -75,12 +75,14 @@ function ProductForm({
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) return toast.error('Please choose an image file');
-    if (file.size > 5 * 1024 * 1024) return toast.error('Image must be smaller than 5MB');
+    if (file.size > 10 * 1024 * 1024) return toast.error('Image must be smaller than 10MB');
     setUploading(true);
     try {
-      const { data } = await api.post<{ url: string }>('/upload', { image: await toBase64(file) });
+      // Resize in the browser first so the base64 body fits Vercel's ~4.5MB limit.
+      const prepared = await downscaleImage(file);
+      const { data } = await api.post<{ url: string }>('/upload', { image: await toBase64(prepared) });
       setFormState((f) => ({ ...f, image: data.url }));
-      toast.success('Image uploaded');
+      toast.success(prepared.size < file.size ? 'Image resized and uploaded' : 'Image uploaded');
     } catch (err) {
       toast.error(errMsg(err, 'Image upload failed'));
     } finally {
@@ -138,6 +140,7 @@ function ProductForm({
           {uploading ? <Spinner /> : <FiUpload />} {uploading ? 'Uploading…' : 'Upload image'}
           <input type="file" accept="image/*" className="sr-only" onChange={onFile} disabled={uploading} />
         </label>
+        <p className="text-xs text-stone-500">Large photos are resized automatically before upload.</p>
         <div><label className="label" htmlFor="iu">…or paste image URL</label><input id="iu" type="url" className="input" placeholder="https://…" value={form.image} onChange={set('image')} /></div>
         <button className="btn-primary w-full py-3" disabled={busy || uploading}>{busy && <Spinner />} {editing ? 'Update Product' : 'Add Product'}</button>
       </div>

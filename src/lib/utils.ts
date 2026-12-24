@@ -62,3 +62,52 @@ export const categoryEmoji: Record<string, string> = {
   Snacks: '🍪',
   Staples: '🍚',
 };
+
+/** Payloads above this are re-encoded: base64 adds ~33% and Vercel caps request bodies at ~4.5 MB. */
+const REENCODE_OVER = 400 * 1024;
+/** Hard cap on the canvas dimensions so product cards stay crisp without bloating the upload. */
+const MAX_DIMENSION = 1600;
+
+/**
+ * Shrinks a picked image in the browser before it is sent to `/api/upload`.
+ * Large photos are resized to `MAX_DIMENSION` on the longest side and re-encoded
+ * as JPEG, which keeps the base64 body safely under Vercel's 4.5 MB limit.
+ * Returns the original file whenever re-encoding would not make it smaller
+ * (or fails), so uploading never breaks.
+ */
+export async function downscaleImage(file: File, quality = 0.85): Promise<File> {
+  if (file.size <= REENCODE_OVER) return file;
+  let url = '';
+  try {
+    url = URL.createObjectURL(file);
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Unreadable image'));
+      el.src = url;
+    });
+    const scale = Math.min(1, MAX_DIMENSION / Math.max(img.naturalWidth, img.naturalHeight));
+    if (scale === 1 && file.size <= 2 * 1024 * 1024) return file;
+
+    const width = Math.max(1, Math.round(img.naturalWidth * scale));
+    const height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    // Flatten transparency so PNG cut-outs do not turn black when saved as JPEG.
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, 0, 0, width, height);
+
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    if (!blob || blob.size >= file.size) return file;
+    const base = file.name.replace(/\.[^.]+$/, '') || 'image';
+    return new File([blob], `${base}.jpg`, { type: 'image/jpeg' });
+  } catch {
+    return file;
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+  }
+}
