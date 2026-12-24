@@ -4,7 +4,8 @@ Freshora is a responsive grocery marketplace where customers browse local stores
 
 ## Live URL
 
-Add the deployed frontend URL here after deployment.
+- **Frontend (Vercel):** `https://<your-frontend-app>.vercel.app` ← replace after deploying
+- **Backend API (Vercel):** `https://<your-backend-app>.vercel.app` ← replace after deploying
 
 ## Key Features
 
