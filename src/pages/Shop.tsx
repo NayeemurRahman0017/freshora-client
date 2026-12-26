@@ -45,11 +45,11 @@ export default function Shop() {
   const filters = (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-3 font-sans text-sm font-bold uppercase tracking-wide text-stone-500">Category</h3>
+        <h3 className="mb-3 font-sans text-sm font-bold uppercase tracking-wide text-stone-500 dark:text-neutral-400">Category</h3>
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => setParam({ category: '' })} className={`btn btn-sm ${!get('category') ? 'bg-brand-700 text-white' : 'border border-stone-300 bg-white hover:bg-brand-50'}`}>All</button>
+          <button onClick={() => setParam({ category: '' })} className={`btn btn-sm ${!get('category') ? 'bg-brand-700 text-white' : 'border border-stone-300 bg-white hover:bg-brand-50 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-brand-900/40'}`}>All</button>
           {categories?.map((c) => (
-            <button key={c._id} onClick={() => setParam({ category: get('category') === c.name ? '' : c.name })} className={`btn btn-sm ${get('category') === c.name ? 'bg-brand-700 text-white' : 'border border-stone-300 bg-white hover:bg-brand-50'}`}>
+            <button key={c._id} onClick={() => setParam({ category: get('category') === c.name ? '' : c.name })} className={`btn btn-sm ${get('category') === c.name ? 'bg-brand-700 text-white' : 'border border-stone-300 bg-white hover:bg-brand-50 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-brand-900/40'}`}>
               {c.icon} {c.name}
             </button>
           ))}
@@ -68,7 +68,7 @@ export default function Shop() {
         <p className="label">Price range (৳)</p>
         <div className="flex items-center gap-2">
           <input type="number" min={0} placeholder="Min" className="input" defaultValue={get('min')} key={`min${get('min')}`} onBlur={(e) => setParam({ min: e.target.value })} />
-          <span className="text-stone-400">–</span>
+          <span className="text-stone-400 dark:text-neutral-500">–</span>
           <input type="number" min={0} placeholder="Max" className="input" defaultValue={get('max')} key={`max${get('max')}`} onBlur={(e) => setParam({ max: e.target.value })} />
         </div>
       </div>
@@ -89,13 +89,13 @@ export default function Shop() {
   return (
     <div className="container-x py-10">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold text-brand-900">Shop Groceries</h1>
-        <p className="mt-2 text-stone-600">Search, filter and sort products from every Freshora store.</p>
+        <h1 className="text-4xl font-bold text-brand-900 dark:text-brand-100">Shop Groceries</h1>
+        <p className="mt-2 text-stone-600 dark:text-neutral-400">Search, filter and sort products from every Freshora store.</p>
       </div>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" />
+          <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-neutral-500" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products, categories or stores…" className="input pl-11" aria-label="Search products" />
         </div>
         <select className="input sm:w-56" value={get('sort') || 'newest'} onChange={(e) => setParam({ sort: e.target.value })} aria-label="Sort products">
@@ -116,7 +116,7 @@ export default function Shop() {
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <ProductCardSkeleton key={i} />)}</div>
           ) : data && data.products.length ? (
             <>
-              <p className="mb-4 text-sm text-stone-600">Showing {(data.page - 1) * LIMIT + 1}–{(data.page - 1) * LIMIT + data.products.length} of {data.total} products</p>
+              <p className="mb-4 text-sm text-stone-600 dark:text-neutral-400">Showing {(data.page - 1) * LIMIT + 1}–{(data.page - 1) * LIMIT + data.products.length} of {data.total} products</p>
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {data.products.map((p) => <ProductCard key={p._id} product={p} />)}
               </div>

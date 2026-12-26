@@ -24,8 +24,8 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
       <div className="flex items-center justify-center px-4 py-10 sm:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="mb-8 lg:hidden"><Logo /></div>
-          <h1 className="text-3xl font-bold text-brand-900">{title}</h1>
-          <p className="mb-8 mt-2 text-stone-600">{subtitle}</p>
+          <h1 className="text-3xl font-bold text-brand-900 dark:text-brand-100">{title}</h1>
+          <p className="mb-8 mt-2 text-stone-600 dark:text-neutral-400">{subtitle}</p>
           {children}
         </motion.div>
       </div>
@@ -36,7 +36,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
 export function GoogleButton({ role, onDone }: { role?: Role; onDone: (u: User) => void }) {
   const { loginWithGoogle } = useAuth();
   if (!import.meta.env.VITE_GOOGLE_CLIENT_ID)
-    return <p className="rounded-xl bg-stone-100 p-3 text-center text-xs text-stone-500">Google sign-in is not configured (set VITE_GOOGLE_CLIENT_ID).</p>;
+    return <p className="rounded-xl bg-stone-100 dark:bg-neutral-800 p-3 text-center text-xs text-stone-500 dark:text-neutral-400">Google sign-in is not configured (set VITE_GOOGLE_CLIENT_ID).</p>;
   return (
     <div className="flex justify-center">
       <GoogleLogin
@@ -59,7 +59,7 @@ export function GoogleButton({ role, onDone }: { role?: Role; onDone: (u: User) 
 }
 
 export const Divider = () => (
-  <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-stone-400">
-    <span className="h-px flex-1 bg-stone-300" /> or <span className="h-px flex-1 bg-stone-300" />
+  <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-neutral-500">
+    <span className="h-px flex-1 bg-stone-300 dark:bg-neutral-700" /> or <span className="h-px flex-1 bg-stone-300 dark:bg-neutral-700" />
   </div>
 );

@@ -7,8 +7,8 @@ export default function Logo({ light = false }: { light?: boolean }) {
       <span className="grid size-10 place-items-center rounded-xl bg-brand-700 text-sun-400 shadow-sm">
         <FaLeaf className="size-5" />
       </span>
-      <span className={`font-display text-2xl font-bold tracking-tight ${light ? 'text-white' : 'text-brand-900'}`}>
-        Fresh<span className="text-brand-600">ora</span>
+      <span className={`font-display text-2xl font-bold tracking-tight ${light ? 'text-white' : 'text-brand-900 dark:text-brand-100'}`}>
+        Fresh<span className="text-brand-600 dark:text-brand-400">ora</span>
       </span>
     </Link>
   );

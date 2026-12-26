@@ -6,6 +6,7 @@ import {
   FiShoppingCart, FiUser, FiUsers, FiX,
 } from 'react-icons/fi';
 import Logo from '../components/Logo';
+import ThemeToggle from '../components/ThemeToggle';
 import { Avatar } from '../components/ui';
 import AiAssistant from '../components/AiAssistant';
 import { useAuth } from '../context/AuthContext';
@@ -67,7 +68,7 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-stone-100">
+    <div className="min-h-screen bg-stone-100 dark:bg-neutral-950">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">{sidebar}</aside>
 
       {open && (
@@ -78,18 +79,19 @@ export default function DashboardLayout() {
       )}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-stone-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-stone-200 bg-white/90 px-4 backdrop-blur sm:px-6 dark:border-neutral-800 dark:bg-neutral-900/90">
           <div className="flex items-center gap-3">
-            <button className="grid size-10 place-items-center rounded-xl hover:bg-stone-100 lg:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle sidebar">
+            <button className="grid size-10 place-items-center rounded-xl hover:bg-stone-100 lg:hidden dark:hover:bg-neutral-800" onClick={() => setOpen((o) => !o)} aria-label="Toggle sidebar">
               {open ? <FiX className="size-5" /> : <FiMenu className="size-5" />}
             </button>
-            <h1 className="font-sans text-lg font-bold capitalize text-brand-900">{user.role} Dashboard</h1>
+            <h1 className="font-sans text-lg font-bold capitalize text-brand-900 dark:text-brand-100">{user.role} Dashboard</h1>
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
-              <p className="text-sm font-bold leading-tight text-brand-900">{user.name}</p>
-              <p className="text-xs capitalize text-stone-500">{user.role}</p>
+              <p className="text-sm font-bold leading-tight text-brand-900 dark:text-brand-100">{user.name}</p>
+              <p className="text-xs capitalize text-stone-500 dark:text-neutral-400">{user.role}</p>
             </div>
+            <ThemeToggle />
             <Avatar name={user.name} src={user.photoURL} size="size-10" />
           </div>
         </header>

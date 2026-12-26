@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
@@ -23,6 +25,14 @@
   h1, h2, h3 { @apply font-display; }
 }
 
+/* Dark theme: re-map the two semantic tokens that are only ever used for the
+   page background and body text, so they flip everywhere at once. */
+.dark {
+  color-scheme: dark;
+  --color-cream: #0b120e;
+  --color-ink: #e8efeb;
+}
+
 @utility container-x {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
@@ -36,7 +46,7 @@
   @apply btn bg-sun-400 text-brand-900 hover:bg-sun-500;
 }
 @utility btn-outline {
-  @apply btn border border-brand-700 bg-white text-brand-700 hover:bg-brand-50;
+  @apply btn border border-brand-700 bg-white text-brand-700 hover:bg-brand-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-brand-200 dark:hover:bg-neutral-800;
 }
 @utility btn-danger {
   @apply btn bg-red-600 text-white hover:bg-red-700;
@@ -45,25 +55,25 @@
   @apply px-3 py-1.5 text-xs;
 }
 @utility input {
-  @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-stone-400 transition focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20;
+  @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-stone-400 transition focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 dark:border-neutral-700 dark:bg-neutral-900 dark:placeholder:text-neutral-500 dark:focus:border-brand-500 dark:focus:ring-brand-500/30;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-semibold text-stone-700;
+  @apply mb-1.5 block text-sm font-semibold text-stone-700 dark:text-neutral-300;
 }
 @utility card {
-  @apply rounded-2xl border border-stone-200 bg-white shadow-sm;
+  @apply rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900;
 }
 @utility section-title {
-  @apply text-3xl font-bold text-brand-900 sm:text-4xl;
+  @apply text-3xl font-bold text-brand-900 sm:text-4xl dark:text-brand-100;
 }
 @utility section-sub {
-  @apply mx-auto mt-3 max-w-2xl text-base leading-relaxed text-stone-600;
+  @apply mx-auto mt-3 max-w-2xl text-base leading-relaxed text-stone-600 dark:text-neutral-400;
 }
 @utility badge {
   @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
 }
 @utility th {
-  @apply whitespace-nowrap px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-stone-500;
+  @apply whitespace-nowrap px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-stone-500 dark:text-neutral-400;
 }
 @utility td {
   @apply px-4 py-3 text-sm;

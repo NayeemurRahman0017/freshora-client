@@ -12,6 +12,12 @@
       rel="stylesheet"
     />
     <title>Freshora – Smart Grocery Marketplace</title>
+    <script>
+      // Apply saved theme before first paint to avoid a light/dark flash.
+      try {
+        if (localStorage.getItem('freshora-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

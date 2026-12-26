@@ -56,14 +56,14 @@ export default function Reviews({ productId }: { productId: string }) {
   const count = data?.count ?? 0;
 
   return (
-    <section className="mt-12 border-t border-stone-200 pt-8">
+    <section className="mt-12 border-t border-stone-200 dark:border-neutral-800 pt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-sans text-xl font-bold text-brand-900">Customer reviews</h2>
-        <p className="flex items-center gap-2 text-sm text-stone-500">
+        <h2 className="font-sans text-xl font-bold text-brand-900 dark:text-brand-100">Customer reviews</h2>
+        <p className="flex items-center gap-2 text-sm text-stone-500 dark:text-neutral-400">
           {count > 0 ? (
             <>
               <Stars value={average} />
-              <b className="text-brand-900">{average.toFixed(1)}</b>
+              <b className="text-brand-900 dark:text-brand-100">{average.toFixed(1)}</b>
               out of 5 · {count} review{count > 1 ? 's' : ''}
             </>
           ) : (
@@ -96,12 +96,12 @@ export default function Reviews({ productId }: { productId: string }) {
                     {(r.customerName || '?').charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-brand-900">{r.customerName}</p>
-                    <p className="text-xs text-stone-500">{fmtDate(r.createdAt)}</p>
+                    <p className="truncate text-sm font-bold text-brand-900 dark:text-brand-100">{r.customerName}</p>
+                    <p className="text-xs text-stone-500 dark:text-neutral-400">{fmtDate(r.createdAt)}</p>
                   </div>
                   <Stars value={r.rating} className="ml-auto" />
                 </div>
-                <p className="mt-3 leading-relaxed text-stone-700">{r.comment}</p>
+                <p className="mt-3 leading-relaxed text-stone-700 dark:text-neutral-300">{r.comment}</p>
               </li>
             ))}
           </ul>
@@ -110,7 +110,7 @@ export default function Reviews({ productId }: { productId: string }) {
 
       {canReview ? (
         <form onSubmit={submit} className="card mt-6 space-y-3 p-5">
-          <h3 className="font-sans text-sm font-bold uppercase tracking-wide text-stone-500">Write a review</h3>
+          <h3 className="font-sans text-sm font-bold uppercase tracking-wide text-stone-500 dark:text-neutral-400">Write a review</h3>
           <div className="flex items-center gap-1">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
@@ -123,7 +123,7 @@ export default function Reviews({ productId }: { productId: string }) {
                 <FiStar className={n <= rating ? 'fill-current' : ''} />
               </button>
             ))}
-            <span className="ml-2 text-sm font-bold text-brand-900">{rating}/5</span>
+            <span className="ml-2 text-sm font-bold text-brand-900 dark:text-brand-100">{rating}/5</span>
           </div>
           <textarea
             className="input min-h-24"
@@ -136,12 +136,12 @@ export default function Reviews({ productId }: { productId: string }) {
             <button className="btn-primary btn-sm" disabled={busy || !comment.trim()}>
               {busy && <Spinner />} Submit review
             </button>
-            <span className="text-xs text-stone-400">{comment.length}/600</span>
+            <span className="text-xs text-stone-400 dark:text-neutral-500">{comment.length}/600</span>
           </div>
         </form>
       ) : (
         !authLoading && (
-          <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-stone-500">
+          <p className="mt-6 rounded-xl bg-stone-50 dark:bg-neutral-900 p-4 text-sm text-stone-500 dark:text-neutral-400">
             Only logged-in customers who have bought this product can leave a review.
           </p>
         )

@@ -13,7 +13,7 @@ const COLORS: Record<string, string> = {
 export function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="card p-5">
-      <h3 className="mb-4 font-sans text-base font-bold text-brand-900">{title}</h3>
+      <h3 className="mb-4 font-sans text-base font-bold text-brand-900 dark:text-brand-100">{title}</h3>
       <div className="h-72 w-full">{children}</div>
     </div>
   );
@@ -37,7 +37,7 @@ export function StatusBar({ data }: { data: StatusCount[] }) {
 
 export function StatusPie({ data }: { data: StatusCount[] }) {
   const filtered = data.filter((d) => d.count > 0);
-  if (!filtered.length) return <p className="grid h-full place-items-center text-sm text-stone-500">No order data yet</p>;
+  if (!filtered.length) return <p className="grid h-full place-items-center text-sm text-stone-500 dark:text-neutral-400">No order data yet</p>;
   return (
     <ResponsiveContainer>
       <PieChart>

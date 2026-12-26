@@ -21,7 +21,7 @@ export default function AdminTransactions() {
           <option value="">All</option>
           {['Paid', 'Unpaid', 'Failed', 'Refunded'].map((s) => <option key={s}>{s}</option>)}
         </select>
-        {data && <span className="text-sm text-stone-500">{data.length} transaction(s)</span>}
+        {data && <span className="text-sm text-stone-500 dark:text-neutral-400">{data.length} transaction(s)</span>}
       </div>
 
       {error ? <ErrorState message={error} onRetry={reload} /> : loading ? <TableSkeleton /> : !data?.length ? (
@@ -29,15 +29,15 @@ export default function AdminTransactions() {
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-3xl">
-            <thead className="border-b border-stone-200 bg-stone-50"><tr>
+            <thead className="border-b border-stone-200 bg-stone-50 dark:border-neutral-800 dark:bg-neutral-900"><tr>
               <th className="th">Transaction ID</th><th className="th">Order No.</th><th className="th">Customer</th><th className="th">Method</th><th className="th">Date</th><th className="th">Amount</th><th className="th">Status</th>
             </tr></thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-stone-100 dark:divide-neutral-800">
               {data.map((t) => (
-                <tr key={t._id} className="hover:bg-brand-50/40">
+                <tr key={t._id} className="hover:bg-brand-50/40 dark:hover:bg-brand-900/40">
                   <td className="td font-mono text-xs">{t.transactionId}</td>
                   <td className="td font-semibold">{t.orderNumber}</td>
-                  <td className="td"><p className="font-medium">{t.customer}</p><p className="text-xs text-stone-500">{t.customerEmail}</p></td>
+                  <td className="td"><p className="font-medium">{t.customer}</p><p className="text-xs text-stone-500 dark:text-neutral-400">{t.customerEmail}</p></td>
                   <td className="td">{t.paymentMethod === 'COD' ? 'Cash on Delivery' : 'SSLCommerz'}</td>
                   <td className="td">{fmtDate(t.date)}</td>
                   <td className="td font-bold">{money(t.amount)}</td>

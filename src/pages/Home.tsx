@@ -68,7 +68,7 @@ function Categories() {
               <Reveal key={c._id} delay={n * 0.04}>
                 <Link to={`/shop?category=${encodeURIComponent(c.name)}`} className="card flex h-28 flex-col items-center justify-center gap-2 text-center transition hover:-translate-y-1 hover:border-brand-500 hover:shadow-lg">
                   <span className="text-3xl">{c.icon || categoryEmoji[c.name] || '🛒'}</span>
-                  <span className="px-1 text-xs font-bold text-brand-900">{c.name}</span>
+                  <span className="px-1 text-xs font-bold text-brand-900 dark:text-brand-100">{c.name}</span>
                 </Link>
               </Reveal>
             ))}
@@ -100,7 +100,7 @@ function Offers() {
   const { data, loading } = useFetch<Product[]>('/products/offers');
   if (!loading && (!data || data.length === 0)) return null;
   return (
-    <section className="mt-20 bg-brand-50 py-20">
+    <section className="mt-20 bg-brand-50 py-20 dark:bg-brand-900/40">
       <div className="container-x">
         <SectionHeading eyebrow="Save more" title="Special Offers" subtitle="Limited-time discounts on everyday essentials." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -114,12 +114,12 @@ function Offers() {
                       <span className="badge absolute left-2 top-2 bg-red-600 text-white">{p.discountPercent}% OFF</span>
                     </div>
                     <div className="flex flex-1 flex-col p-4">
-                      <p className="text-xs font-bold uppercase text-brand-600">{p.category}</p>
-                      <h3 className="mt-1 line-clamp-1 font-sans text-base font-bold text-brand-900">{p.name}</h3>
-                      <p className="text-xs text-stone-500">Save {money(p.price - p.finalPrice)} per {p.unit}</p>
+                      <p className="text-xs font-bold uppercase text-brand-600 dark:text-brand-400">{p.category}</p>
+                      <h3 className="mt-1 line-clamp-1 font-sans text-base font-bold text-brand-900 dark:text-brand-100">{p.name}</h3>
+                      <p className="text-xs text-stone-500 dark:text-neutral-400">Save {money(p.price - p.finalPrice)} per {p.unit}</p>
                       <div className="mt-2 flex items-baseline gap-2">
-                        <span className="text-xl font-bold text-brand-800">{money(p.finalPrice)}</span>
-                        <span className="text-sm text-stone-400 line-through">{money(p.price)}</span>
+                        <span className="text-xl font-bold text-brand-800 dark:text-brand-100">{money(p.finalPrice)}</span>
+                        <span className="text-sm text-stone-400 dark:text-neutral-500 line-through">{money(p.price)}</span>
                       </div>
                       <Link to={`/product/${p._id}`} className="btn-primary btn-sm mt-auto self-start">Shop Now</Link>
                     </div>
@@ -147,9 +147,9 @@ function HowItWorks() {
           <Reveal key={s.t} delay={n * 0.08} className="h-full">
             <div className="card relative h-full p-6 text-center">
               <span className="absolute -top-3 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-sun-400 text-xs font-bold text-brand-900">{n + 1}</span>
-              <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-brand-100 text-2xl text-brand-700">{s.icon}</span>
-              <h3 className="font-sans text-lg font-bold text-brand-900">{s.t}</h3>
-              <p className="mt-2 text-sm text-stone-600">{s.d}</p>
+              <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-brand-100 text-2xl text-brand-700 dark:bg-brand-900/60 dark:text-brand-200">{s.icon}</span>
+              <h3 className="font-sans text-lg font-bold text-brand-900 dark:text-brand-100">{s.t}</h3>
+              <p className="mt-2 text-sm text-stone-600 dark:text-neutral-400">{s.d}</p>
             </div>
           </Reveal>
         ))}
@@ -215,14 +215,14 @@ function Testimonials() {
             <Reveal key={r._id} delay={(n % 3) * 0.08} className="h-full">
               <div className="card flex h-full flex-col p-6">
                 <FaQuoteLeft className="text-2xl text-sun-500" />
-                <p className="mt-4 flex-1 text-stone-700">{r.comment}</p>
-                <div className="mt-5 flex items-center gap-3 border-t border-stone-100 pt-4">
+                <p className="mt-4 flex-1 text-stone-700 dark:text-neutral-300">{r.comment}</p>
+                <div className="mt-5 flex items-center gap-3 border-t border-stone-100 dark:border-neutral-800 pt-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-700 font-bold text-white">
                     {(r.customerName || '?').charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-brand-900">{r.customerName}</p>
-                    <p className="truncate text-xs text-stone-500">
+                    <p className="truncate text-sm font-bold text-brand-900 dark:text-brand-100">{r.customerName}</p>
+                    <p className="truncate text-xs text-stone-500 dark:text-neutral-400">
                       {r.productName ? `on ${r.productName}` : fmtDate(r.createdAt)}
                     </p>
                   </div>

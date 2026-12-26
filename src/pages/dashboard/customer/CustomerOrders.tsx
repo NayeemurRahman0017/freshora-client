@@ -34,14 +34,14 @@ export default function CustomerOrders() {
   return (
     <div className="card overflow-x-auto">
       <table className="w-full min-w-4xl">
-        <thead className="border-b border-stone-200 bg-stone-50"><tr>
+        <thead className="border-b border-stone-200 bg-stone-50 dark:border-neutral-800 dark:bg-neutral-900"><tr>
           <th className="th" /><th className="th">Order No.</th><th className="th">Store</th><th className="th">Date</th><th className="th">Total</th><th className="th">Payment</th><th className="th">Status</th><th className="th text-right">Action</th>
         </tr></thead>
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-stone-100 dark:divide-neutral-800">
           {data.map((o) => (
             <Fragment key={o._id}>
-              <tr className="hover:bg-brand-50/40">
-                <td className="td"><button onClick={() => setOpen(open === o._id ? null : o._id)} aria-label="Toggle details" className="grid size-8 place-items-center rounded-lg hover:bg-stone-100">{open === o._id ? <FiChevronUp /> : <FiChevronDown />}</button></td>
+              <tr className="hover:bg-brand-50/40 dark:hover:bg-brand-900/40">
+                <td className="td"><button onClick={() => setOpen(open === o._id ? null : o._id)} aria-label="Toggle details" className="grid size-8 place-items-center rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800">{open === o._id ? <FiChevronUp /> : <FiChevronDown />}</button></td>
                 <td className="td font-bold">{o.orderNumber}</td>
                 <td className="td">{o.storeName}</td>
                 <td className="td">{fmtDate(o.createdAt)}</td>
@@ -53,16 +53,16 @@ export default function CustomerOrders() {
                     <button disabled={busyId === o._id} onClick={() => cancel(o)} className="btn-danger btn-sm">Cancel</button>
                   ) : o.orderStatus === 'Delivered' ? (
                     <button onClick={() => setOpen(open === o._id ? null : o._id)} className="btn-outline btn-sm">Write a review</button>
-                  ) : <span className="text-xs text-stone-400">—</span>}
+                  ) : <span className="text-xs text-stone-400 dark:text-neutral-500">—</span>}
                 </td>
               </tr>
               {open === o._id && (
-                <tr className="bg-stone-50"><td colSpan={8} className="px-6 py-4">
+                <tr className="bg-stone-50 dark:bg-neutral-800/60"><td colSpan={8} className="px-6 py-4">
                   <div className="grid gap-6 md:grid-cols-2">
-                    <ul className="space-y-1 text-sm">{o.items.map((i) => <li key={i.product} className="flex justify-between gap-4"><span>{i.name} × {i.quantity} {i.unit}{o.orderStatus === 'Delivered' && <Link to={`/product/${i.product}`} className="ml-2 text-xs font-bold text-brand-600 hover:underline">Write a review</Link>}</span><span className="font-semibold">{money(i.price * i.quantity)}</span></li>)}
-                      <li className="border-t border-stone-200 pt-2 text-xs text-stone-500">Subtotal {money(o.subtotal)} · Discount −{money(o.discount)} · Delivery {money(o.deliveryCharge)}</li></ul>
-                    <div className="text-sm"><p className="font-bold">{o.delivery.name} · {o.delivery.phone}</p><p className="text-stone-600">{o.delivery.address}</p>
-                      <p className="mt-2 text-xs text-stone-500">{o.paymentMethod === 'COD' ? 'Cash on Delivery' : 'SSLCommerz'} · <span className="font-mono">{o.transactionId}</span></p></div>
+                    <ul className="space-y-1 text-sm">{o.items.map((i) => <li key={i.product} className="flex justify-between gap-4"><span>{i.name} × {i.quantity} {i.unit}{o.orderStatus === 'Delivered' && <Link to={`/product/${i.product}`} className="ml-2 text-xs font-bold text-brand-600 hover:underline dark:text-brand-200">Write a review</Link>}</span><span className="font-semibold">{money(i.price * i.quantity)}</span></li>)}
+                      <li className="border-t border-stone-200 pt-2 text-xs text-stone-500 dark:border-neutral-800 dark:text-neutral-400">Subtotal {money(o.subtotal)} · Discount −{money(o.discount)} · Delivery {money(o.deliveryCharge)}</li></ul>
+                    <div className="text-sm"><p className="font-bold">{o.delivery.name} · {o.delivery.phone}</p><p className="text-stone-600 dark:text-neutral-400">{o.delivery.address}</p>
+                      <p className="mt-2 text-xs text-stone-500 dark:text-neutral-400">{o.paymentMethod === 'COD' ? 'Cash on Delivery' : 'SSLCommerz'} · <span className="font-mono">{o.transactionId}</span></p></div>
                   </div>
                 </td></tr>
               )}

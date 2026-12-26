@@ -33,7 +33,7 @@ export default function AdminOverview() {
         <ChartCard title="Revenue – last 7 days (paid orders)"><RevenueArea data={data.daily} /></ChartCard>
         <ChartCard title="Orders by status"><StatusBar data={data.byStatus} /></ChartCard>
       </div>
-      <p className="flex items-center gap-2 text-xs text-stone-500"><FiShoppingBag /> Revenue counts only successful (Paid) payments.</p>
+      <p className="flex items-center gap-2 text-xs text-stone-500 dark:text-neutral-400"><FiShoppingBag /> Revenue counts only successful (Paid) payments.</p>
     </div>
   );
 }

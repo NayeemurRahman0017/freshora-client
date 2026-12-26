@@ -28,16 +28,16 @@ export default function CustomerOverview() {
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-sans text-lg font-bold text-brand-900">Recent orders</h2>
-            <Link to="/dashboard/customer/orders" className="text-sm font-semibold text-brand-700 hover:underline">View all</Link>
+            <h2 className="font-sans text-lg font-bold text-brand-900 dark:text-brand-100">Recent orders</h2>
+            <Link to="/dashboard/customer/orders" className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-200">View all</Link>
           </div>
           {data.recent.length === 0 ? (
             <EmptyState title="No orders placed yet" message="Your recent orders and their status will show up here." action={{ to: '/shop', label: 'Start shopping' }} />
           ) : (
             <div className="card overflow-x-auto">
               <table className="w-full min-w-lg">
-                <thead className="border-b border-stone-200 bg-stone-50"><tr><th className="th">Order</th><th className="th">Store</th><th className="th">Date</th><th className="th">Total</th><th className="th">Status</th></tr></thead>
-                <tbody className="divide-y divide-stone-100">
+                <thead className="border-b border-stone-200 bg-stone-50 dark:border-neutral-800 dark:bg-neutral-900"><tr><th className="th">Order</th><th className="th">Store</th><th className="th">Date</th><th className="th">Total</th><th className="th">Status</th></tr></thead>
+                <tbody className="divide-y divide-stone-100 dark:divide-neutral-800">
                   {data.recent.map((o) => (
                     <tr key={o._id}>
                       <td className="td font-bold">{o.orderNumber}</td><td className="td">{o.storeName}</td><td className="td">{fmtDate(o.createdAt)}</td>

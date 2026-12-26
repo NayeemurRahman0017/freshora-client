@@ -57,15 +57,15 @@ export default function Checkout() {
       <div className="space-y-6">
         <ol className="flex items-center gap-3 text-sm font-semibold">
           {['Delivery address', 'Payment'].map((l, n) => (
-            <li key={l} className={`flex items-center gap-2 ${step >= n + 1 ? 'text-brand-800' : 'text-stone-400'}`}>
-              <span className={`grid size-7 place-items-center rounded-full text-xs ${step >= n + 1 ? 'bg-brand-700 text-white' : 'bg-stone-200'}`}>{n + 1}</span>{l}{n === 0 && <span className="mx-1 h-px w-8 bg-stone-300" />}
+            <li key={l} className={`flex items-center gap-2 ${step >= n + 1 ? 'text-brand-800 dark:text-brand-100' : 'text-stone-400 dark:text-neutral-500'}`}>
+              <span className={`grid size-7 place-items-center rounded-full text-xs ${step >= n + 1 ? 'bg-brand-700 text-white' : 'bg-stone-200 dark:bg-neutral-700'}`}>{n + 1}</span>{l}{n === 0 && <span className="mx-1 h-px w-8 bg-stone-300 dark:bg-neutral-700" />}
             </li>
           ))}
         </ol>
 
         {step === 1 ? (
           <form onSubmit={submitAddress} className="card space-y-4 p-6">
-            <h2 className="font-sans text-lg font-bold text-brand-900">Delivery information</h2>
+            <h2 className="font-sans text-lg font-bold text-brand-900 dark:text-brand-100">Delivery information</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div><label className="label" htmlFor="cn">Customer Name</label><input id="cn" required className="input" value={delivery.name} onChange={set('name')} /></div>
               <div><label className="label" htmlFor="cp">Contact Number</label><input id="cp" required inputMode="tel" className="input" placeholder="01XXXXXXXXX" value={delivery.phone} onChange={set('phone')} /></div>
@@ -75,21 +75,21 @@ export default function Checkout() {
           </form>
         ) : (
           <div className="card space-y-5 p-6">
-            <div className="flex items-start justify-between gap-4 rounded-xl bg-brand-50 p-4 text-sm">
-              <div><p className="font-bold text-brand-900">Delivering to {delivery.name}</p><p className="text-stone-600">{delivery.phone}</p><p className="text-stone-600">{delivery.address}</p></div>
-              <button onClick={() => setStep(1)} className="font-semibold text-brand-700 hover:underline">Edit</button>
+            <div className="flex items-start justify-between gap-4 rounded-xl bg-brand-50 p-4 text-sm dark:bg-brand-900/40">
+              <div><p className="font-bold text-brand-900 dark:text-brand-100">Delivering to {delivery.name}</p><p className="text-stone-600 dark:text-neutral-400">{delivery.phone}</p><p className="text-stone-600 dark:text-neutral-400">{delivery.address}</p></div>
+              <button onClick={() => setStep(1)} className="font-semibold text-brand-700 hover:underline dark:text-brand-200">Edit</button>
             </div>
 
-            <h2 className="font-sans text-lg font-bold text-brand-900">Payment method</h2>
+            <h2 className="font-sans text-lg font-bold text-brand-900 dark:text-brand-100">Payment method</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
                 { v: 'COD' as const, t: 'Cash on Delivery', d: 'Pay in cash when your groceries arrive.', i: <FiDollarSign /> },
                 { v: 'SSLCommerz' as const, t: 'Pay Online (SSLCommerz)', d: 'Cards, mobile banking & net banking.', i: <FiCreditCard /> },
               ].map((o) => (
-                <label key={o.v} className={`cursor-pointer rounded-xl border-2 p-4 transition ${method === o.v ? 'border-brand-600 bg-brand-50' : 'border-stone-200 hover:border-brand-200'}`}>
+                <label key={o.v} className={`cursor-pointer rounded-xl border-2 p-4 transition ${method === o.v ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/40' : 'border-stone-200 hover:border-brand-200 dark:border-neutral-800'}`}>
                   <input type="radio" name="pay" className="sr-only" checked={method === o.v} onChange={() => setMethod(o.v)} />
-                  <span className="flex items-center gap-2 font-bold text-brand-900">{o.i} {o.t}</span>
-                  <span className="mt-1 block text-xs text-stone-500">{o.d}</span>
+                  <span className="flex items-center gap-2 font-bold text-brand-900 dark:text-brand-100">{o.i} {o.t}</span>
+                  <span className="mt-1 block text-xs text-stone-500 dark:text-neutral-400">{o.d}</span>
                 </label>
               ))}
             </div>
@@ -102,11 +102,11 @@ export default function Checkout() {
             </div>
           </div>
         )}
-        <Link to="/dashboard/customer/cart" className="inline-block text-sm font-semibold text-brand-700 hover:underline">← Back to cart</Link>
+        <Link to="/dashboard/customer/cart" className="inline-block text-sm font-semibold text-brand-700 hover:underline dark:text-brand-200">← Back to cart</Link>
       </div>
       <div className="space-y-4">
         <CartSummary />
-        <p className="text-center text-xs text-stone-500">{items.length} item type(s) · {money(items.reduce((s, i) => s + i.price * i.quantity, 0))} before delivery</p>
+        <p className="text-center text-xs text-stone-500 dark:text-neutral-400">{items.length} item type(s) · {money(items.reduce((s, i) => s + i.price * i.quantity, 0))} before delivery</p>
       </div>
     </div>
   );

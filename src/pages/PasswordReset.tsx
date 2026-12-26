@@ -37,7 +37,7 @@ export function ForgotPassword() {
   return (
     <AuthShell title="Forgot password?" subtitle="Enter your email and we'll send you a reset link.">
       {sent ? (
-        <div className="rounded-2xl bg-brand-50 p-5 text-sm text-brand-900">
+        <div className="rounded-2xl bg-brand-50 p-5 text-sm text-brand-900 dark:bg-brand-900/40 dark:text-brand-100">
           <p className="font-semibold">{sent}</p>
         </div>
       ) : (
@@ -49,7 +49,7 @@ export function ForgotPassword() {
           <button className="btn-primary w-full py-3" disabled={busy}>{busy && <Spinner />} Send reset link</button>
         </form>
       )}
-      <p className="mt-8 text-center text-sm"><Link to="/login" className="font-bold text-brand-700 hover:underline">← Back to login</Link></p>
+      <p className="mt-8 text-center text-sm"><Link to="/login" className="font-bold text-brand-700 dark:text-brand-200 hover:underline">← Back to login</Link></p>
     </AuthShell>
   );
 }
@@ -87,7 +87,7 @@ export function ResetPassword() {
         <div>
           <label className="label" htmlFor="np">New password</label>
           <input id="np" type="password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
-          {password && errs.length > 0 && <ul className="mt-2 space-y-1 text-xs text-red-600">{errs.map((m: string) => <li key={m}>• {m}</li>)}</ul>}
+          {password && errs.length > 0 && <ul className="mt-2 space-y-1 text-xs text-red-600 dark:text-red-400">{errs.map((m: string) => <li key={m}>• {m}</li>)}</ul>}
         </div>
         <button className="btn-primary w-full py-3" disabled={busy || errs.length > 0}>{busy && <Spinner />} Update password</button>
       </form>

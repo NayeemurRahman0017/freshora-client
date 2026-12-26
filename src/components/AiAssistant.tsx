@@ -86,7 +86,7 @@ export default function AiAssistant() {
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
-            className="fixed inset-x-3 bottom-24 z-50 flex h-128 max-h-[calc(100vh-8rem)] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl sm:inset-x-auto sm:right-5 sm:w-[24rem]"
+            className="fixed inset-x-3 bottom-24 z-50 flex h-128 max-h-[calc(100vh-8rem)] flex-col overflow-hidden rounded-3xl border border-stone-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-2xl sm:inset-x-auto sm:right-5 sm:w-[24rem]"
             aria-label="AI grocery assistant"
           >
             <header className="flex items-center gap-3 bg-brand-700 px-4 py-3 text-white">
@@ -97,19 +97,19 @@ export default function AiAssistant() {
               </div>
             </header>
 
-            <div className="flex-1 space-y-3 overflow-y-auto bg-cream p-4">
+            <div className="flex-1 space-y-3 overflow-y-auto bg-cream dark:bg-neutral-950 p-4">
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[88%] space-y-2 rounded-2xl px-3.5 py-2.5 text-sm ${m.role === 'user' ? 'bg-brand-700 text-white' : m.error ? 'bg-red-50 text-red-700' : 'bg-white text-ink shadow-sm'}`}>
+                  <div className={`max-w-[88%] space-y-2 rounded-2xl px-3.5 py-2.5 text-sm ${m.role === 'user' ? 'bg-brand-700 text-white' : m.error ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400' : 'bg-white dark:bg-neutral-900 text-ink shadow-sm'}`}>
                     <Rich text={m.content} />
                     {m.products && m.products.length > 0 && (
                       <ul className="space-y-2 pt-1">
                         {m.products.map((p) => (
-                          <li key={p._id} className="flex items-center gap-2 rounded-xl border border-stone-200 bg-cream p-2">
+                          <li key={p._id} className="flex items-center gap-2 rounded-xl border border-stone-200 dark:border-neutral-800 bg-cream dark:bg-neutral-950 p-2">
                             <img src={p.image} alt="" onError={(e) => ((e.currentTarget as HTMLImageElement).src = PLACEHOLDER_IMG)} className="size-12 rounded-lg object-cover" />
                             <div className="min-w-0 flex-1">
                               <Link to={`/product/${p._id}`} onClick={() => setOpen(false)} className="line-clamp-1 text-xs font-bold hover:underline">{p.name}</Link>
-                              <p className="text-xs text-stone-500">{money(p.finalPrice)} / {p.unit}{p.stock <= 0 && ' · out of stock'}</p>
+                              <p className="text-xs text-stone-500 dark:text-neutral-400">{money(p.finalPrice)} / {p.unit}{p.stock <= 0 && ' · out of stock'}</p>
                             </div>
                             <button disabled={p.stock <= 0} onClick={() => add(p)} className="btn-primary btn-sm">Add</button>
                           </li>
@@ -121,7 +121,7 @@ export default function AiAssistant() {
               ))}
               {loading && (
                 <div className="flex justify-start">
-                  <div className="flex gap-1 rounded-2xl bg-white px-4 py-3 shadow-sm" aria-label="Assistant is typing">
+                  <div className="flex gap-1 rounded-2xl bg-white dark:bg-neutral-900 px-4 py-3 shadow-sm" aria-label="Assistant is typing">
                     {[0, 1, 2].map((d) => (
                       <motion.span key={d} className="size-2 rounded-full bg-brand-600" animate={{ opacity: [0.25, 1, 0.25] }} transition={{ duration: 1, repeat: Infinity, delay: d * 0.18 }} />
                     ))}
@@ -131,7 +131,7 @@ export default function AiAssistant() {
               {messages.length === 1 && !loading && (
                 <div className="flex flex-wrap gap-2 pt-1">
                   {SUGGESTIONS.map((s) => (
-                    <button key={s} onClick={() => send(s)} className="rounded-full border border-brand-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-brand-800 hover:bg-brand-50">
+                    <button key={s} onClick={() => send(s)} className="rounded-full border border-brand-200 bg-white dark:bg-neutral-900 px-3 py-1.5 text-left text-xs font-medium text-brand-800 dark:text-brand-100 hover:bg-brand-50 dark:hover:bg-neutral-800">
                       {s}
                     </button>
                   ))}
@@ -140,7 +140,7 @@ export default function AiAssistant() {
               <div ref={endRef} />
             </div>
 
-            <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-stone-200 bg-white p-3">
+            <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-stone-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3">
               <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} placeholder="Ask about groceries…" className="input" aria-label="Message" />
               <button className="btn-primary px-3.5" disabled={loading || !input.trim()} aria-label="Send">
                 <FiSend />

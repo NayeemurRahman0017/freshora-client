@@ -111,9 +111,9 @@ function ProductForm({
   return (
     <form onSubmit={submit} className="grid gap-6 lg:grid-cols-3">
       <div className="card space-y-4 p-6 lg:col-span-2">
-        <h2 className="font-sans text-lg font-bold text-brand-900">{editing ? 'Edit product' : 'Add a new product'}</h2>
+        <h2 className="font-sans text-lg font-bold text-brand-900 dark:text-brand-100">{editing ? 'Edit product' : 'Add a new product'}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className="label" htmlFor="sn">Store Name</label><input id="sn" required readOnly className="input bg-stone-100" value={form.storeName} /></div>
+          <div><label className="label" htmlFor="sn">Store Name</label><input id="sn" required readOnly className="input bg-stone-100 dark:bg-neutral-800" value={form.storeName} /></div>
           <div><label className="label" htmlFor="pname">Product Name</label><input id="pname" required className="input" placeholder="e.g. Fresh Tomatoes" value={form.name} onChange={set('name')} /></div>
           <div>
             <label className="label" htmlFor="cat">Category</label>
@@ -127,20 +127,20 @@ function ProductForm({
             <select id="unit" className="input" value={form.unit} onChange={set('unit')}>{UNITS.map((u) => <option key={u}>{u}</option>)}</select>
           </div>
           <div><label className="label" htmlFor="price">Price (৳)</label><input id="price" type="number" min={1} step="0.01" required className="input" value={form.price} onChange={set('price')} /></div>
-          <div><label className="label" htmlFor="dp">Discounted Price (৳) <span className="font-normal text-stone-400">optional</span></label><input id="dp" type="number" min={0} step="0.01" className="input" value={form.discountPrice} onChange={set('discountPrice')} /></div>
+          <div><label className="label" htmlFor="dp">Discounted Price (৳) <span className="font-normal text-stone-400 dark:text-neutral-500">optional</span></label><input id="dp" type="number" min={0} step="0.01" className="input" value={form.discountPrice} onChange={set('discountPrice')} /></div>
           <div><label className="label" htmlFor="stock">Available Stock</label><input id="stock" type="number" min={0} required className="input" value={form.stock} onChange={set('stock')} /></div>
         </div>
         <div><label className="label" htmlFor="desc">Description</label><textarea id="desc" required rows={4} className="input" placeholder="Describe the product…" value={form.description} onChange={set('description')} /></div>
       </div>
 
       <div className="card h-fit space-y-4 p-6">
-        <h2 className="font-sans text-lg font-bold text-brand-900">Product image</h2>
-        <img src={form.image || PLACEHOLDER_IMG} onError={(e) => ((e.currentTarget as HTMLImageElement).src = PLACEHOLDER_IMG)} alt="Preview" className="aspect-4/3 w-full rounded-xl border border-stone-200 object-cover" />
+        <h2 className="font-sans text-lg font-bold text-brand-900 dark:text-brand-100">Product image</h2>
+        <img src={form.image || PLACEHOLDER_IMG} onError={(e) => ((e.currentTarget as HTMLImageElement).src = PLACEHOLDER_IMG)} alt="Preview" className="aspect-4/3 w-full rounded-xl border border-stone-200 object-cover dark:border-neutral-800" />
         <label className="btn-outline w-full cursor-pointer">
           {uploading ? <Spinner /> : <FiUpload />} {uploading ? 'Uploading…' : 'Upload image'}
           <input type="file" accept="image/*" className="sr-only" onChange={onFile} disabled={uploading} />
         </label>
-        <p className="text-xs text-stone-500">Large photos are resized automatically before upload.</p>
+        <p className="text-xs text-stone-500 dark:text-neutral-400">Large photos are resized automatically before upload.</p>
         <div><label className="label" htmlFor="iu">…or paste image URL</label><input id="iu" type="url" className="input" placeholder="https://…" value={form.image} onChange={set('image')} /></div>
         <button className="btn-primary w-full py-3" disabled={busy || uploading}>{busy && <Spinner />} {editing ? 'Update Product' : 'Add Product'}</button>
       </div>

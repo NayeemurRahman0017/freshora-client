@@ -16,7 +16,7 @@ export default function ProductCard({ product: p }: { product: Product }) {
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
       className="card group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-xl"
     >
-      <div className="relative aspect-4/3 overflow-hidden bg-brand-50">
+      <div className="relative aspect-4/3 overflow-hidden bg-brand-50 dark:bg-brand-900/40">
         <img
           src={p.image}
           alt={p.name}
@@ -31,9 +31,9 @@ export default function ProductCard({ product: p }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-brand-600">{p.category}</p>
-        <h3 className="mt-1 line-clamp-1 font-sans text-base font-bold text-brand-900">{p.name}</h3>
-        <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">Sold by {p.storeName}</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-brand-600 dark:text-brand-400">{p.category}</p>
+        <h3 className="mt-1 line-clamp-1 font-sans text-base font-bold text-brand-900 dark:text-brand-100">{p.name}</h3>
+        <p className="mt-0.5 line-clamp-1 text-xs text-stone-500 dark:text-neutral-400">Sold by {p.storeName}</p>
 
         {Boolean(p.rating) && (
           <div className="mt-1 flex items-center gap-1.5 text-xs">
@@ -42,15 +42,15 @@ export default function ProductCard({ product: p }: { product: Product }) {
                 <FiStar key={i} className={i < Math.round(p.rating!) ? 'fill-current' : 'opacity-30'} />
               ))}
             </span>
-            <span className="font-bold text-brand-900">{p.rating!.toFixed(1)}</span>
-            <span className="text-stone-400">({p.ratingCount} review{p.ratingCount === 1 ? '' : 's'})</span>
+            <span className="font-bold text-brand-900 dark:text-brand-100">{p.rating!.toFixed(1)}</span>
+            <span className="text-stone-400 dark:text-neutral-500">({p.ratingCount} review{p.ratingCount === 1 ? '' : 's'})</span>
           </div>
         )}
 
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-xl font-bold text-brand-800">{money(p.finalPrice)}</span>
-          {p.discountPercent > 0 && <span className="text-sm text-stone-400 line-through">{money(p.price)}</span>}
-          <span className="text-xs text-stone-500">/ {p.unit}</span>
+          <span className="text-xl font-bold text-brand-800 dark:text-brand-100">{money(p.finalPrice)}</span>
+          {p.discountPercent > 0 && <span className="text-sm text-stone-400 dark:text-neutral-500 line-through">{money(p.price)}</span>}
+          <span className="text-xs text-stone-500 dark:text-neutral-400">/ {p.unit}</span>
         </div>
 
         <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
