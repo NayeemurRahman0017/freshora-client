@@ -41,7 +41,7 @@ npm run dev
 
 Configure:
 
-- `VITE_API_URL` — backend API URL ending in `/api`
+- `VITE_API_URL` — backend API URL ending in `/api`. Local dev: `http://localhost:5000/api` (`.env`). Production builds use `/api` (`.env.production`), which `vercel.json` proxies to the backend so the session cookie stays first-party.
 - `VITE_GOOGLE_CLIENT_ID` — Google OAuth web client ID
 
 Never place backend secrets, MongoDB credentials, or Gemini API keys in `VITE_*` variables.

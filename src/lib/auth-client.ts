@@ -1,7 +1,10 @@
 import { createAuthClient } from 'better-auth/react';
 import type { BetterAuthClientPlugin } from 'better-auth';
 
-const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+// VITE_API_URL is "/api" in production (proxied by vercel.json so the session cookie
+// is first-party). Better Auth needs an absolute URL, so resolve it against the page.
+const apiBase = new URL(import.meta.env.VITE_API_URL || 'http://localhost:5000/api', window.location.origin)
+  .href.replace(/\/$/, '');
 
 /**
  * Type-only bridge: mirrors the `user.additionalFields` declared by the server
